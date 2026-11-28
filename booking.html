@@ -141,10 +141,10 @@
 
   /* LAYOUT */
   .booking-wrap {
-    max-width: 1100px; margin: 0 auto;
+    max-width: 1320px; margin: 0 auto;
     padding: 4rem 2rem 6rem;
     display: grid;
-    grid-template-columns: 360px 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 2rem;
     align-items: start;
   }
@@ -263,6 +263,8 @@
 
   @media (max-width: 900px) {
     .booking-wrap { grid-template-columns: 1fr; }
+    .package-list,
+    .addon-list { grid-template-columns: 1fr; }
     nav { padding: 0.8rem 1rem; }
     .nav-actions { gap: 0.5rem; }
     .nav-cta { display: none; }
@@ -289,7 +291,7 @@
   }
 
   /* PACKAGES */
-  .package-list { display: grid; gap: 0.6rem; margin-bottom: 0.5rem; }
+  .package-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin-bottom: 0.5rem; }
   .package-option {
     display: flex; align-items: center; justify-content: space-between;
     width: 100%;
@@ -309,7 +311,7 @@
   .package-price { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; letter-spacing: 1px; color: var(--purple-light); white-space: nowrap; }
 
   /* ADD-ONS */
-  .addon-list { display: grid; gap: 0.5rem; margin-bottom: 0.5rem; }
+  .addon-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 0.5rem; }
   .addon-option {
     display: flex; align-items: center; gap: 0.75rem;
     padding: 0.75rem 1rem;
@@ -446,12 +448,12 @@
       <!-- PACKAGES -->
       <div style="margin-bottom: 1rem;">
         <span class="service-label">Monthly Service</span>
-        <div class="package-option" onclick="selectPackage(this, 'Monthly Maintenance', 120)">
+        <div class="package-option" onclick="selectPackage(this, 'Monthly Maintenance', 115)">
           <div class="package-info">
             <div class="package-name">Monthly Maintenance</div>
-            <div class="package-desc">Regular upkeep with wash, interior wipe-down, windows, and tire dressing if wanted. $120 Initial Payment</div>
+            <div class="package-desc">Regular upkeep with wash, interior wipe-down, windows, and tire dressing if wanted. $115 Initial Payment</div>
           </div>
-          <div class="package-price">$70 Monthly Fee</div>
+          <div class="package-price">$35 Monthly Fee</div>
         </div>
       </div>
 
